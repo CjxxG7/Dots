@@ -114,7 +114,7 @@ for (let y = 0; y < redDotSprite.height; y += 1) {
   }
 }
 
-const RED_SPEED = 80;
+const RED_SPEED = 85;
 const SPAWN_COUNT_INTERVAL = 10;
 const MUSIC_TENSION_DOT_COUNT = 12;
 const FIRST_SPAWN_DELAY = 1.2;
