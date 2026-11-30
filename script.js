@@ -114,12 +114,13 @@ for (let y = 0; y < redDotSprite.height; y += 1) {
   }
 }
 
-const RED_SPEED = 255;
+const RED_SPEED = 230;
 const SPAWN_COUNT_INTERVAL = 10;
 const MUSIC_TENSION_DOT_COUNT = 12;
 const FIRST_SPAWN_DELAY = 1.2;
-const MIN_SPAWN_INTERVAL = 0.95;
-const MAX_SPAWN_INTERVAL = 1.5;
+const MAX_SPAWN_DELAY = 2.8;
+const MIN_SPAWN_DELAY = 0.5;
+const SPAWN_DELAY_RAMP_SCORE = 200;
 const PARTICLE_COUNT = 8;
 const BEST_SCORE_KEY = "dots-best-score";
 
@@ -523,6 +524,11 @@ function getSpawnCount() {
   return 1 + Math.floor(score / SPAWN_COUNT_INTERVAL);
 }
 
+function getSpawnDelay() {
+  const progress = Math.min(score / SPAWN_DELAY_RAMP_SCORE, 1);
+  return MAX_SPAWN_DELAY - (MAX_SPAWN_DELAY - MIN_SPAWN_DELAY) * progress;
+}
+
 function spawnEnemy(edge = getNextEdge(), lanePosition = Math.random()) {
   const speed = RED_SPEED;
   const radius = getEnemyRadius();
@@ -650,7 +656,7 @@ function updateGame(delta) {
 
   if (spawnTimer <= 0) {
     spawnRedDots();
-    spawnTimer = MIN_SPAWN_INTERVAL + Math.random() * (MAX_SPAWN_INTERVAL - MIN_SPAWN_INTERVAL);
+    spawnTimer = getSpawnDelay();
   }
 
   updateMusicTension(delta);
